@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+  body { width: 1280px; height: 800px; padding: 52px 64px; }
+  .flow { display: flex; align-items: center; gap: 18px; margin: 30px 0 26px; font-size: 20px; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .pill { padding: 12px 20px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px #e2e8f0; }
+  .pill.old { color: #b91c1c; text-decoration: line-through; text-decoration-thickness: 2px; background: #fff1f2; }
+  .pill.new { color: #15803d; background: #f0fdf4; font-weight: 600; }
+  .arrow { font-size: 30px; color: #6366f1; font-family: inherit; }
+  .watch { display: grid; grid-template-columns: 1fr 300px; gap: 18px; height: 400px; }
+  .player { border-radius: 10px; background: linear-gradient(135deg, #1e1b4b, #4338ca); position: relative; height: 300px; }
+  .play { position: absolute; inset: 0; margin: auto; width: 0; height: 0; border-left: 46px solid rgba(255,255,255,.92); border-top: 28px solid transparent; border-bottom: 28px solid transparent; transform: translateX(8px); }
+  .bar { position: absolute; left: 16px; right: 16px; bottom: 16px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.3); }
+  .bar::before { content: ""; position: absolute; inset: 0 62% 0 0; border-radius: 3px; background: #ff5a5f; }
+  .side .row { display: grid; grid-template-columns: 120px 1fr; gap: 10px; margin-bottom: 12px; }
+  .side .thumb { aspect-ratio: 16 / 9; border-radius: 6px; }
+</style></head><body>
+<div class="brand"><img src="icon.svg">No Shorts for YouTube</div>
+<h1 class="headline" style="margin-top:18px">Shorts links open as normal videos</h1>
+<p class="sub">Get a link to a Short? It opens in the regular player, with the progress bar, quality settings and comments.</p>
+<div class="flow"><span class="pill old">youtube.com/shorts/dQw4w9WgXcQ</span><span class="arrow">&rarr;</span><span class="pill new">youtube.com/watch?v=dQw4w9WgXcQ</span></div>
+<div id="page"></div>
+<script src="feed.js"></script>
+<script>
+  const side = Array.from({ length: 5 }, (_, i) => `<div class="row"><div class="thumb g${i + 1}"></div><div><div class="line"></div><div class="line short"></div></div></div>`).join('');
+  document.getElementById('page').innerHTML = browser('youtube.com/watch?v=dQw4w9WgXcQ',
+    `<div class="watch"><div><div class="player"><div class="play"></div><div class="bar"></div></div><div class="line" style="width:70%;height:12px;margin-top:12px"></div><div class="line short"></div></div><div class="side">${side}</div></div>`);
+  document.querySelector('#page .site').style.height = '400px';
+  document.querySelector('#page .site').style.overflow = 'hidden';
+</script>
+</body></html>

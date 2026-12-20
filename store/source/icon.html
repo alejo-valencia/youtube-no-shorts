@@ -1,0 +1,10 @@
+<!doctype html>
+<html><head><style>html,body{margin:0;background:transparent}img{display:block;width:100vw;height:100vh}</style></head>
+<body><img id="i" src="icon.svg"><script>
+// Small toolbar sizes use the full canvas; the 128px store icon keeps Google's recommended 16px padding.
+if (new URLSearchParams(location.search).get('crop')) {
+  fetch('icon.svg').then(r => r.text()).then(svg => {
+    document.getElementById('i').src = 'data:image/svg+xml,' + encodeURIComponent(svg.replace('viewBox="0 0 128 128"', 'viewBox="16 16 96 96"'));
+  });
+}
+</script></body></html>

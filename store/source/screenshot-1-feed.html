@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+  body { width: 1280px; height: 800px; padding: 52px 64px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 36px; }
+  .site { height: 470px; overflow: hidden; }
+</style></head><body>
+<div class="brand"><img src="icon.svg">No Shorts for YouTube</div>
+<h1 class="headline" style="margin-top:18px">Your home feed, without the Shorts</h1>
+<p class="sub">Shorts shelves, Shorts cards and Shorts menu entries disappear. Regular videos stay right where they were.</p>
+<div class="cols">
+  <div><span class="label before">Before</span><div id="before"></div></div>
+  <div><span class="label after">After</span><div id="after"></div></div>
+</div>
+<script src="feed.js"></script>
+<script>
+  document.getElementById('before').innerHTML = browser('youtube.com', `<div class="grid">${videos(3)}</div>${shortsShelf()}<div class="grid">${videos(3, 3)}</div>`);
+  document.getElementById('after').innerHTML = browser('youtube.com', `<div class="grid">${videos(9)}</div>`);
+</script>
+</body></html>

@@ -1,0 +1,20 @@
+/* Dedicated Shorts shelves, including their outer layout containers. */
+:is(ytd-reel-shelf-renderer, ytd-rich-shelf-renderer[is-shorts]),
+ytd-rich-section-renderer:has(:is(ytd-reel-shelf-renderer, ytd-rich-shelf-renderer[is-shorts])),
+grid-shelf-view-model:has(ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2):not(:has(yt-lockup-view-model, yt-lockup-view-model-wiz, ytd-video-renderer, ytd-grid-video-renderer)),
+
+/* Individual Shorts in mixed feeds, not the surrounding feed or playlist. */
+:is(ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2, ytd-reel-item-renderer),
+ytd-rich-item-renderer:has(ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2, ytd-reel-item-renderer),
+:is(ytd-rich-item-renderer, ytd-video-renderer, ytd-grid-video-renderer, ytd-compact-video-renderer, yt-lockup-view-model, yt-lockup-view-model-wiz):has(
+  :is(a#thumbnail, a.yt-lockup-view-model__content-image, a.yt-lockup-view-model-wiz__content-image, a#video-title, a#video-title-link)[href^="/shorts/"]
+),
+
+/* Guide entries, channel tabs, and filter chips. */
+:is(ytd-guide-entry-renderer, ytd-mini-guide-entry-renderer, yt-tab-shape, tp-yt-paper-tab, yt-chip-cloud-chip-renderer):has(
+  a:is([href="/shorts"], [href^="/shorts/"], [href="/feed/shorts"], [href$="/shorts"], [href*="/shorts?"])
+),
+:is(yt-tab-shape, tp-yt-paper-tab, yt-chip-cloud-chip-renderer):is([tab-title="Shorts"], [aria-label="Shorts"], [title="Shorts"]),
+:is(yt-tab-shape, yt-chip-cloud-chip-renderer):has([aria-label="Shorts"], [title="Shorts"]) {
+  display: none !important;
+}
